@@ -1,0 +1,6 @@
+{
+  "name": "Maramas",
+  "description": "An interactive mobile app simulator and Flutter source code generator for Maramas Aluminum Workshop, featuring a robust catalog, search, dynamic caching proof, and contact capabilities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
