@@ -43,8 +43,18 @@ export default function CodeExporter({ onNotify }: CodeExporterProps) {
 
       // Bundle files into correct physical directory structures in the ZIP archive
       files.forEach((file) => {
-        // Use direct, clean path descriptors to avoid creating duplicate folder nodes
-        zip.file(file.path, file.content);
+        const parts = file.path.split('/');
+        if (parts.length > 1) {
+          // Recreate proper subdirectory nodes
+          const folderParts = parts.slice(0, -1);
+          let currentFolder = zip;
+          for (const segment of folderParts) {
+            currentFolder = currentFolder.folder(segment)!;
+          }
+          currentFolder.file(parts[parts.length - 1], file.content);
+        } else {
+          zip.file(file.path, file.content);
+        }
       });
 
       // Generate zip file as an in-memory blob
